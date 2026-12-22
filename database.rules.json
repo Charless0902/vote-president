@@ -1,0 +1,22 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "votes": {
+      ".read": "auth != null && auth.token.email === 'madrihim@example.com'",
+      ".write": "auth != null && auth.token.email === 'madrihim@example.com' && !newData.exists()",
+      "$kvoutsa": {
+        ".validate": "$kvoutsa.matches(/^(Nesharim|Giborim|Menatschim|Tzionim|Nahshon|Tothanim)$/)",
+        "$voter": {
+          ".write": "newData.exists() ? (!data.exists() || data.child('id').val() === newData.child('id').val()) : (auth != null && auth.token.email === 'madrihim@example.com')",
+          ".validate": "$voter.length <= 60 && newData.hasChildren(['name', 'choice', 'id', 'at'])",
+          "name": { ".validate": "newData.isString() && newData.val().length >= 2 && newData.val().length <= 60" },
+          "choice": { ".validate": "newData.val() === 'Ofir' || newData.val() === 'Liam'" },
+          "id": { ".validate": "newData.isString() && newData.val().length >= 16 && newData.val().length <= 64" },
+          "at": { ".validate": "newData.val() === now" },
+          "$other": { ".validate": false }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#000000">
+<title>Vote président / Stem president</title>
+<meta name="description" content="Ofir ou Liam ? Ofir of Liam?">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7'/%3E%3Cpath d='M8 17l6 6L25 9' fill='none' stroke='%23fff' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <p id="offline" class="notice" role="alert" hidden>
+    <span lang="fr">Le site n’est pas encore relié à la base de données. Les votes sont fermés.</span>
+    <span lang="nl">De site is nog niet verbonden met de database. Stemmen kan nog niet.</span>
+  </p>
+
+  <section id="start" hidden>
+    <h1><span lang="fr">Quelle est votre Kvoutsa ?</span><span lang="nl">Wat is jullie Kvoutsa?</span></h1>
+    <div id="kvoutsot" class="kvoutsot"></div>
+    <button id="to-madrihim" class="quiet" type="button">Madrihim</button>
+  </section>
+
+  <section id="vote" hidden>
+    <header class="bar">
+      <strong id="kvoutsa-name"></strong>
+      <button id="change" class="quiet" type="button"><span lang="fr">Changer</span> / <span lang="nl">Wijzigen</span></button>
+    </header>
+    <h1 tabindex="-1"><span lang="fr">Qui sera président ?</span><span lang="nl">Wie wordt president?</span></h1>
+    <form id="ballot" autocomplete="off" novalidate>
+      <label for="voter"><span lang="fr">Ton prénom et nom</span> / <span lang="nl">Je voornaam en naam</span></label>
+      <input id="voter" type="text" maxlength="60" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" enterkeyhint="done">
+      <fieldset>
+        <legend><span lang="fr">Ton choix</span> / <span lang="nl">Je keuze</span></legend>
+        <div id="candidates" class="candidates"></div>
+      </fieldset>
+      <p id="vote-error" class="error" role="alert"></p>
+      <button id="next" class="primary" type="submit"><span lang="fr">Suivant</span> / <span lang="nl">Volgende</span></button>
+    </form>
+    <p id="saved" class="saved" role="status"></p>
+  </section>
+
+  <section id="login" hidden>
+    <h1>Madrihim</h1>
+    <form id="login-form">
+      <label for="password"><span lang="fr">Mot de passe</span> / <span lang="nl">Wachtwoord</span></label>
+      <input id="password" type="password" autocomplete="off">
+      <p id="login-error" class="error" role="alert"></p>
+      <button class="primary" type="submit"><span lang="fr">Voir les résultats</span> / <span lang="nl">Resultaten bekijken</span></button>
+    </form>
+    <button id="login-back" class="quiet" type="button"><span lang="fr">Retour</span> / <span lang="nl">Terug</span></button>
+  </section>
+
+  <section id="results" hidden>
+    <header class="bar">
+      <strong>Madrihim</strong>
+      <button id="logout" class="quiet" type="button"><span lang="fr">Fermer</span> / <span lang="nl">Sluiten</span></button>
+    </header>
+    <h1><span lang="fr">Résultats</span><span lang="nl">Resultaten</span></h1>
+    <label for="filter">Kvoutsa</label>
+    <select id="filter"></select>
+    <p id="count" class="count" role="status"></p>
+    <div id="totals" class="totals"></div>
+    <p id="results-error" class="error" role="alert"></p>
+    <h2><span lang="fr">Qui a voté pour qui</span> / <span lang="nl">Wie stemde op wie</span></h2>
+    <div id="lists" class="lists"></div>
+    <button id="reset" class="danger" type="button"><span lang="fr">Effacer tous les votes</span> / <span lang="nl">Alle stemmen wissen</span></button>
+  </section>
+</main>
+<noscript>JavaScript est nécessaire. / JavaScript is nodig.</noscript>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
